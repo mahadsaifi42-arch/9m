@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9 Months 🤍</title>
+    <style>
+        /* Elegant Minimalist Font */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        
+        body {
+            background-color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+            text-align: center;
+            
+            /* THIS IS THE MAGIC FONT EFFECT YOU ASKED FOR (Aʙᴄᴅᴇғ...) */
+            font-variant: small-caps;
+            text-transform: capitalize;
+        }
+
+        /* Soft Floating Hearts Background */
+        .bg-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ffc0cb;
+            opacity: 0.5;
+            filter: blur(0.5px);
+            animation: floatUp 10s infinite linear;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; animation: fadeIn 0.8s ease; height: 100vh; max-height: 800px; }
+        .active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Typography Matching Screenshot */
+        .date-text { font-size: 11px; letter-spacing: 4px; color: #aaa; margin-bottom: 20px; }
+        h1 { font-weight: 600; font-size: 24px; letter-spacing: 4px; margin-bottom: 20px; color: #444; }
+        
+        p {
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 2px;
+            line-height: 2.2;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .heart-icon { color: #ffc0cb; font-size: 16px; margin: 0 5px; }
+
+        /* Transparent Aesthetic Button */
+        .btn {
+            background: transparent; color: #555; border: 1px solid #777;
+            padding: 12px 30px; font-family: 'Montserrat', sans-serif;
+            font-size: 13px; letter-spacing: 3px; font-variant: small-caps; text-transform: capitalize;
+            cursor: pointer; transition: 0.3s; margin-top: 15px; outline: none; font-weight: 600;
+        }
+        .btn:hover { border-color: #ffc0cb; color: #ff9a9e; background: #fffafb; }
+        .btn:active { transform: scale(0.95); }
+
+        /* -- BALLOONS (Like the screenshot) -- */
+        .balloon-area { display: flex; gap: 20px; margin-bottom: 20px; }
+        .balloon { 
+            width: 70px; height: 70px; border-radius: 50%; cursor: pointer; 
+            transition: 0.2s; animation: floatB 2s infinite ease-in-out alternate; 
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+        }
+        .b1 { background: #ffb3ba; }
+        .b2 { background: #ffdfba; animation-delay: 0.5s; }
+        .b3 { background: #ffffba; animation-delay: 1s; }
+        @keyframes floatB { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+
+        /* -- CAKE CSS (Like the screenshot) -- */
+        .cake-container { margin-bottom: 30px; cursor: pointer; position: relative; width: 180px; height: 90px; margin-top: 20px; }
+        .cake-base { 
+            position: absolute; bottom: 0; width: 100%; height: 60px; 
+            background: #ffb7c5; border-radius: 10px; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .cake-icing {
+            position: absolute; top: 15px; width: 100%; height: 25px; 
+            background: #ffe6fa; border-radius: 10px;
+        }
+        .strawberries { display: none; justify-content: space-around; position: absolute; top: 0; width: 100%; padding: 0 10px; font-size: 20px; }
+        .candle { display: none; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 30px; }
+
+        .cut-animation { transform: scaleX(1.05); opacity: 0; } /* Disappear effect when cut */
+
+        /* Elegant Letter Scroll Box */
+        .letter-scroll {
+            width: 100%; max-height: 55vh; overflow-y: auto; background: #fffafb;
+            padding: 25px; border-radius: 15px; border: 1px solid #ffe0e6;
+            text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.02); margin-bottom: 20px;
+        }
+        .letter-scroll p {
+            font-size: 13px; line-height: 2.2; letter-spacing: 1.5px;
+            color: #555; margin-bottom: 20px;
+        }
+        .letter-scroll::-webkit-scrollbar { width: 4px; }
+        .letter-scroll::-webkit-scrollbar-thumb { background: #ffc0cb; border-radius: 10px; }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<!-- Floating Background Hearts -->
+<div id="heart-bg-container"></div>
+<script>
+    const hbContainer = document.getElementById('heart-bg-container');
+    setInterval(() => {
+        let heart = document.createElement('div');
+        heart.className = 'bg-heart';
+        heart.innerText = '🤍';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 5 + 7) + 's';
+        heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        hbContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+    }, 600);
+</script>
+
+<div class="container">
+
+    <!-- SCREEN 1: INTRO -->
+    <div class="screen active" id="s1">
+        <div class="date-text">18 March 2026</div>
+        <h1>Assalam-O-Alaikum<br><br>Fatima Ji</h1>
+        <p>Ek Minute Rukiye...<br>Calendar Dekha Aapne?</p>
+        <p>Aaj Humare <span style="color: #d63384; font-weight: 600;">6 Maheene</span> Mukammal Ho Gaye. <span class="heart-icon">🤍</span></p>
+        <p style="font-size: 10px; color: #aaa;">(Mera matlab 9 Maheene 😉)</p>
+        <button class="btn" onclick="next('s2')">Celebrate Karein?</button>
+    </div>
+
+    <!-- SCREEN 2: BALLOONS -->
+    <div class="screen" id="s2">
+        <h1>Thodi Masti</h1>
+        <p>Inn Balloons Ko Phodiye (Pop Them)! <span class="heart-icon">🤍</span></p>
+        
+        <div class="balloon-area" id="balloons">
+            <div class="balloon b1" onclick="pop(this)"></div>
+            <div class="balloon b2" onclick="pop(this)"></div>
+            <div class="balloon b3" onclick="pop(this)"></div>
+        </div>
+        
+        <button class="btn" id="btn-s2" style="display: none;" onclick="next('s3')">Next</button>
+    </div>
+
+    <!-- SCREEN 3: CAKE PREP -->
+    <div class="screen" id="s3">
+        <h1>Cake Cutting</h1>
+        <p>Ye Cake Pheeka Hai.<br>Is Par Click Karke Sajaiye. <span class="heart-icon">🤍</span></p>
+        
+        <div class="cake-container" onclick="decorateCake()">
+            <div class="cake-base"></div>
+            <div class="cake-icing"></div>
+            <div class="strawberries" id="strawberries">🍓 🍓 🍓</div>
+            <div class="candle" id="candle">🕯️</div>
+        </div>
+        
+        <button class="btn" id="btn-s3" style="display: none;" onclick="next('s4')">Ab Cut Kariye</button>
+    </div>
+
+    <!-- SCREEN 4: MAKE A WISH -->
+    <div class="screen" id="s4">
+        <h1>Make A Wish</h1>
+        <p>Aankhein Band Karke Wish Maangiye...<br>Aur Phir Cake Par Click Kariye. <span class="heart-icon">🤍</span></p>
+        
+        <div class="cake-container" id="final-cake" onclick="cutCake()">
+            <div class="cake-base" id="cake-layer"></div>
+            <div class="cake-icing"></div>
+            <div class="strawberries" style="display: flex;">🍓 🍓 🍓</div>
+            <div class="candle" style="display: block;">🕯️</div>
+        </div>
+        
+        <button class="btn" id="btn-s4" style="display: none;" onclick="next('s5')">Aage Padhein</button>
+    </div>
+
+    <!-- SCREEN 5: THE DISS / CONFESSION -->
+    <div class="screen" id="s5">
+        <h1>Ek Gustakhi...</h1>
+        <p>Cake Toh Humne Kaat Liya...<br>Lekin Asal Mein Ye 9 Maheene <strong style="color: #d63384;">KAL</strong> Pure Hue The.</p>
+        <p>(Aur Main Gadha Bhool Gaya Tha 🤦‍♂️)</p>
+        <p>Mujhe Maaf Kar Dijiye? Meri Memory Kamzor Hai, Par Meri Mohabbat Nahi. <span class="heart-icon">🤍</span></p>
+        <button class="btn" onclick="next('s6')">Mera Khat Padhiye</button>
+    </div>
+
+    <!-- SCREEN 6: THE DEEP EMOTIONAL LETTER -->
+    <div class="screen" id="s6">
+        <h1>Dil Ki Baat</h1>
+        <div class="letter-scroll">
+            <p>Fatima aj 9 mahine ho gaye hain aur sach bolu to waqt kaise guzra muje khud samajh nahi aaya. Kab wattverse ka wo random sa din itna important ban gaya aur kab ap meri aadat se badh kar meri zindagi ka hissa ban gayi shayad ye sab itna simple nahi tha jitna shuru me lagta tha lekin jitna real aj lagta hai na utna kabhi nahi laga.</p>
+            
+            <p>Kabhi sochta hu agar us din ap request na bhejti to shayad main aj bhi wahi hota jahan kisi ki feelings matter nahi karti thi lekin ap aayi aur dheere dheere sab badal gaya apne muje rukna sikhaya sunna sikhaya aur sabse zyada feel karna sikhaya aur shayad isi liye aj jo main hu usme apka hissa bhot zyada hai.</p>
+
+            <p>Mujhe pata hai main perfect nahi hu kabhi kabhi galti karta hu kabhi gussa bhi aa jata hai aur kabhi apko hurt bhi kar deta hu lekin ek chiz jo kabhi change nahi hui wo ye hai ke dil har baar apki taraf hi aata hai chahe kitni bhi confusion ho ya kitni bhi baatein ho jaye end me sukoon sirf apke paas hi milta hai.</p>
+
+            <p>Ap jab kehti ho ke main kisi aur ko pasand kar lunga ya apse bore ho jaunga to dil thoda sa heavy ho jata hai kyunki jo cheez sukoon deti hai na usse insaan kabhi bore nahi hota aur ap mere liye wahi sukoon ho jahan main baar baar wapas aana chahta hu bina kisi doubt ke bina kisi comparison ke.</p>
+
+            <p>Mujhe ye bhi pata hai ke apke dil me bohot sare darr hain aur wo darr bas aise hi nahi aaye unke peeche bohot sari baatein hain logon ki baatein ghar ki baatein aur purane experiences lekin main bas itna chahta hu ke dheere dheere ap ye feel karo ke main un sab jaisa nahi hu main apko samajhne ki koshish kar raha hu aur karte rehna chahta hu bina thake bina rukhe.</p>
+
+            <p>9 mahine shayad kisi ke liye bas ek time ho lekin mere liye ye wo safar hai jahan main ne pehli baar kisi ko itna seriously feel kiya hai itna honestly aur itna quietly jahan shor nahi hai lekin ehsaas bohot gehra hai.</p>
+
+            <p>Aur agar kal zindagi muje dobara moka de kisi ko choose karne ka to main phir bhi apki taraf hi aaunga kyunki kuch log wajah se nahi balki ehsaas se apni jagah bana lete hain aur ap mere liye wahi ehsaas ho jahan dil ko lagta hai ke yahi rehna hai.</p>
+
+            <p>Fatima me bas itna chahta hu ke jab ap ye sab padho na to apko thoda sa sukoon mile aur ye feel ho ke koi hai jo apko samajhne ki koshish kar raha hai bina judge kiye bina compare kiye bas apko apki tarah accept karte hue.</p>
+        </div>
+        <button class="btn" onclick="next('s7')">Aage...</button>
+    </div>
+
+    <!-- SCREEN 7: 7.5 SAAL WADA & ENDING -->
+    <div class="screen" id="s7">
+        <h1>7.5 Saal</h1>
+        <p>Main Janta Hoon Safar Lamba Hai.<br>Kabhi Kabhi Dar Lagta Hai Na? <span class="heart-icon">🤍</span></p>
+        <p>Par Fatima Ji,<br>Ye Faasle Humare Ehsaas Se Bade Nahi Hain.</p>
+        <p>Main Ye Waqt Kaat Loonga,<br>Kyunki Manzil Par <strong style="color:#d63384;">AAP</strong> Khadi Hain.</p>
+        <button class="btn" onclick="celebrate()">I Love You</button>
+    </div>
+
+</div>
+
+<script>
+    function next(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    let popped = 0;
+    function pop(el) {
+        el.style.transform = 'scale(0)';
+        el.style.opacity = '0';
+        popped++;
+        confetti({ particleCount: 15, spread: 40, origin: { y: 0.6 }, colors: ['#ffb3ba', '#ffdfba'] });
+        if(popped === 3) {
+            setTimeout(() => { document.getElementById('btn-s2').style.display = 'inline-block'; }, 300);
+        }
+    }
+
+    function decorateCake() {
+        document.getElementById('strawberries').style.display = 'flex';
+        document.getElementById('candle').style.display = 'block';
+        confetti({ particleCount: 30, spread: 50, origin: { y: 0.5 } });
+        document.getElementById('btn-s3').style.display = 'inline-block';
+    }
+
+    function cutCake() {
+        document.getElementById('cake-layer').classList.add('cut-animation');
+        document.getElementById('final-cake').innerHTML = "<div style='font-size: 80px;'>🍰</div>";
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.5 } });
+        document.getElementById('btn-s4').style.display = 'inline-block';
+    }
+
+    function celebrate() {
+        alert("Happy 9 Months Fatima Ji! ❤️ (Sorry ek din late ke liye 🙈)");
+        var duration = 4000;
+        var end = Date.now() + duration;
+
+        (function frame() {
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors:['#ffc0cb', '#ffffff'] });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors:['#ffc0cb', '#ffffff'] });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    }
+</script>
+
+</body>
+</html>
